@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng Nhập Thành Viên Filter Purple Club — FILTER Beauty &amp; Derma Clinic</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="siteHeaderHost"></div>
+
+  <main class="container">
+    <!-- Eye-Catching Visual Hero Banner -->
+    <section class="page-hero" style="min-height:220px;">
+      <img class="page-hero__bg" src="assets/images/banner-hero.jpg" alt="Đăng nhập thành viên Filter Purple Club">
+      <div class="page-hero__scrim"></div>
+      <div class="page-hero__content">
+        <nav class="breadcrumb">
+          <a href="index.html">Trang chủ</a>
+          <span>/</span>
+          <span>Đăng nhập thành viên</span>
+        </nav>
+        <span class="page-hero__eyebrow">Filter Purple Club • Bảo mật tài khoản</span>
+        <h1 class="page-hero__title">Chào Mừng Trở Lại — <em>Đặc Quyền Làm Đẹp Sắc Tím</em></h1>
+        <p class="page-hero__desc" style="margin-bottom:0;">Đăng nhập để đồng bộ giỏ hàng NowFree 2H, sử dụng Ví Voucher ưu đãi và tích điểm hoàn tiền 5% trên mọi đơn mỹ phẩm.</p>
+      </div>
+    </section>
+
+    <section class="auth-shell" aria-label="Khung đăng nhập thành viên">
+      <!-- Left Editorial Privilege Column -->
+      <aside class="auth-aside">
+        <div>
+          <span class="page-hero__eyebrow" style="margin-bottom:14px;">Quyền lợi hội viên chính thức</span>
+          <h2 style="color:#FFFFFF;font-size:1.55rem;margin-bottom:12px;">Nâng Tầm Chu Trình Dưỡng Da Cùng Filter VIP</h2>
+          <p style="color:var(--ink-lilac);font-size:0.88rem;">Mỗi đơn hàng đều được tích lũy điểm thưởng đổi quà Fullsize và hưởng chính sách chăm sóc da liễu 1:1.</p>
+
+          <div class="auth-aside__perks">
+            <div class="auth-perk">
+              <div class="auth-perk__badge">5%</div>
+              <div>
+                <strong style="color:#FFFFFF;font-size:0.9rem;display:block;">Tích điểm hoàn tiền mọi đơn hàng</strong>
+                <span style="font-size:0.8rem;color:var(--ink-lilac);">Quy đổi trực tiếp trừ vào hóa đơn lần mua kế tiếp.</span>
+              </div>
+            </div>
+            <div class="auth-perk">
+              <div class="auth-perk__badge">2H</div>
+              <div>
+                <strong style="color:#FFFFFF;font-size:0.9rem;display:block;">Ưu tiên đóng gói hộp tím NowFree 2H</strong>
+                <span style="font-size:0.8rem;color:var(--ink-lilac);">Theo dõi lộ trình shipper trực tuyến theo thời gian thực.</span>
+              </div>
+            </div>
+            <div class="auth-perk">
+              <div class="auth-perk__badge">0₫</div>
+              <div>
+                <strong style="color:#FFFFFF;font-size:0.9rem;display:block;">Soi da AI 8 chỉ số miễn phí không giới hạn</strong>
+                <span style="font-size:0.8rem;color:var(--ink-lilac);">Lưu lịch sử tiến triển làn da tại toàn bộ 18 chi nhánh.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:rgba(255,255,255,0.16);border:1px dashed rgba(255,230,245,0.7);border-radius:10px;padding:15px 17px;">
+          <div style="font-size:0.79rem;color:#FFFFFF;font-weight:800;letter-spacing:0.06em;margin-bottom:6px;">TRẢI NGHIỆM NHANH TÀI KHOẢN MẪU</div>
+          <p style="font-size:0.8rem;color:#FFFFFF;margin-bottom:10px;">Email: <strong>minhanh.glow@filterbeauty.vn</strong> • Mật khẩu: <strong>Filter@123</strong></p>
+          <button type="button" id="btnDemoVipLogin" class="btn btn--gold btn--sm btn--block">Đăng Nhập Nhanh Tài Khoản Amethyst VIP</button>
+        </div>
+      </aside>
+
+      <!-- Right Form Column -->
+      <div class="auth-main">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+          <h2 style="font-size:1.35rem;margin:0;">Đăng Nhập Tài Khoản</h2>
+          <a href="dang-ky.html" style="font-size:0.85rem;font-weight:700;color:var(--berry-600);">Chưa có tài khoản? Đăng ký ngay →</a>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab is-active" data-mode="password">Mật khẩu tài khoản</button>
+          <button type="button" class="auth-tab" data-mode="otp">Mã OTP qua SĐT</button>
+        </div>
+
+        <div id="loginAlertBox" class="auth-alert"></div>
+
+        <!-- Mode 1: Password Login -->
+        <form id="passwordLoginForm">
+          <div class="form-field">
+            <label for="loginIdentifier">Email hoặc Số điện thoại đã đăng ký *</label>
+            <input type="text" id="loginIdentifier" class="form-control" required placeholder="Nhập email hoặc số điện thoại (VD: 0908456789)">
+          </div>
+
+          <div class="form-field">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <label for="loginPassword">Mật khẩu *</label>
+              <button type="button" id="btnShowReset" style="background:none;border:none;padding:0;font-size:0.79rem;font-weight:700;color:var(--purple-700);text-decoration:underline;">Quên mật khẩu?</button>
+            </div>
+            <div class="pw-wrap">
+              <input type="password" id="loginPassword" class="form-control" required placeholder="Nhập mật khẩu của bạn">
+              <button type="button" class="pw-toggle" data-toggle-pw="loginPassword">Hiện</button>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 18px;font-size:0.83rem;">
+            <label style="display:flex;align-items:center;gap:7px;cursor:pointer;">
+              <input type="checkbox" checked style="accent-color:var(--purple-700);width:16px;height:16px;">
+              <span>Duy trì đăng nhập trên thiết bị này</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn--berry btn--block" style="padding:13px;font-size:0.95rem;">Đăng Nhập Vào Filter</button>
+        </form>
+
+        <!-- Mode 2: SMS OTP Login -->
+        <form id="otpLoginForm" style="display:none;">
+          <div class="form-field">
+            <label for="otpPhoneInput">Số điện thoại di động nhận mã OTP *</label>
+            <div style="display:flex;gap:8px;">
+              <input type="tel" id="otpPhoneInput" class="form-control" required placeholder="Ví dụ: 0908 456 789" style="flex:1;">
+              <button type="button" id="btnSendOtp" class="btn btn--outline btn--sm">Lấy mã OTP</button>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="otpCodeInput">Nhập mã xác thực 6 chữ số *</label>
+            <input type="text" id="otpCodeInput" class="form-control" maxlength="6" required placeholder="Nhập mã 686868 được gửi tới máy">
+            <span style="font-size:0.76rem;color:var(--ink-muted);">Mã trải nghiệm mặc định: <strong>686868</strong></span>
+          </div>
+          <button type="submit" class="btn btn--berry btn--block" style="padding:13px;font-size:0.95rem;margin-top:8px;">Xác Nhận OTP &amp; Đăng Nhập</button>
+        </form>
+
+        <!-- Inline Password Reset Box -->
+        <form id="resetPasswordBox" style="display:none;background:var(--bg-soft-lilac);border:1px solid var(--border-regular);border-radius:10px;padding:16px;margin-top:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong style="font-size:0.92rem;color:var(--ink-heading);">Đặt lại mật khẩu mới</strong>
+            <button type="button" id="btnCloseReset" style="background:none;border:none;font-size:0.78rem;color:var(--berry-600);font-weight:700;">Đóng ✕</button>
+          </div>
+          <div class="form-field">
+            <label for="rstIdentifier">Email hoặc Số điện thoại tài khoản</label>
+            <input type="text" id="rstIdentifier" class="form-control" required placeholder="minhanh.glow@filterbeauty.vn">
+          </div>
+          <div class="form-field">
+            <label for="rstNewPass">Mật khẩu mới (tối thiểu 6 ký tự)</label>
+            <input type="password" id="rstNewPass" class="form-control" minlength="6" required placeholder="Nhập mật khẩu mới...">
+          </div>
+          <button type="submit" class="btn btn--primary btn--sm">Cập nhật mật khẩu mới</button>
+        </form>
+
+        <!-- Social & Register Callout -->
+        <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--purple-100);">
+          <div style="text-align:center;font-size:0.79rem;color:var(--ink-muted);margin-bottom:12px;font-weight:600;">HOẶC ĐĂNG NHẬP NHANH QUA TÀI KHOẢN LIÊN KẾT</div>
+          <div class="social-auth-grid">
+            <button type="button" class="btn-social" id="btnGoogleQuick">
+              <img class="btn-social__logo" src="assets/images/logo-google.svg" alt="Google Gmail">
+              <span>Tiếp tục với Google</span>
+            </button>
+            <button type="button" class="btn-social" id="btnFbQuick">
+              <img class="btn-social__logo" src="assets/images/logo-facebook.svg" alt="Facebook">
+              <span>Tiếp tục với Facebook</span>
+            </button>
+          </div>
+          <div style="margin-top:18px;background:var(--purple-100);border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <span style="font-size:0.83rem;color:var(--purple-900);">Khách hàng mới tại <strong>Filter Beauty</strong>?</span>
+            <a href="dang-ky.html" class="btn btn--primary btn--sm">Tạo tài khoản nhận 70K</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterHost"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script>
+    (function () {
+      FilterUI.mountShell('login');
+      var params = new URLSearchParams(window.location.search);
+      var nextUrl = params.get('next') || 'tai-khoan.html';
+      var alertBox = document.getElementById('loginAlertBox');
+
+      function showAlert(msg, isOk) {
+        alertBox.className = 'auth-alert ' + (isOk ? 'auth-alert--ok' : 'auth-alert--error');
+        alertBox.textContent = msg;
+      }
+
+      // Show/Hide password toggle
+      document.querySelectorAll('[data-toggle-pw]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = document.getElementById(this.getAttribute('data-toggle-pw'));
+          if (!target) return;
+          var isPw = target.type === 'password';
+          target.type = isPw ? 'text' : 'password';
+          this.textContent = isPw ? 'Ẩn' : 'Hiện';
+        });
+      });
+
+      // Switch between Password & OTP tabs
+      document.querySelectorAll('.auth-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('.auth-tab').forEach(function (t) { t.classList.remove('is-active'); });
+          this.classList.add('is-active');
+          var mode = this.getAttribute('data-mode');
+          document.getElementById('passwordLoginForm').style.display = mode === 'password' ? 'block' : 'none';
+          document.getElementById('otpLoginForm').style.display = mode === 'otp' ? 'block' : 'none';
+          alertBox.className = 'auth-alert';
+        });
+      });
+
+      // Password Login Submit
+      document.getElementById('passwordLoginForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var idVal = document.getElementById('loginIdentifier').value;
+        var pwVal = document.getElementById('loginPassword').value;
+        var res = FilterStore.loginUser(idVal, pwVal);
+        if (!res.ok) {
+          showAlert(res.message, false);
+          return;
+        }
+        showAlert('Đăng nhập thành công! Xin chào ' + res.user.fullName + ', đang chuyển trang...', true);
+        setTimeout(function () { window.location.href = nextUrl; }, 650);
+      });
+
+      // OTP Login
+      document.getElementById('btnSendOtp').addEventListener('click', function () {
+        var ph = document.getElementById('otpPhoneInput').value.trim();
+        if (ph.length < 9) {
+          showAlert('Vui lòng nhập số điện thoại hợp lệ (9–11 chữ số) để nhận mã OTP.', false);
+          return;
+        }
+        document.getElementById('otpCodeInput').value = '686868';
+        showAlert('Đã gửi mã OTP xác thực (686868) tới số điện thoại ' + ph + '.', true);
+      });
+
+      document.getElementById('otpLoginForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var ph = document.getElementById('otpPhoneInput').value.trim();
+        var code = document.getElementById('otpCodeInput').value.trim();
+        if (code !== '686868') {
+          showAlert('Mã OTP chưa đúng. Vui lòng nhập mã 686868.', false);
+          return;
+        }
+        var res = FilterStore.loginWithOtp(ph);
+        showAlert('Xác thực OTP thành công! Đang mở tài khoản của ' + res.user.fullName + '...', true);
+        setTimeout(function () { window.location.href = nextUrl; }, 650);
+      });
+
+      // Forgot Password Inline Flow
+      document.getElementById('btnShowReset').addEventListener('click', function () {
+        document.getElementById('resetPasswordBox').style.display = 'block';
+      });
+      document.getElementById('btnCloseReset').addEventListener('click', function () {
+        document.getElementById('resetPasswordBox').style.display = 'none';
+      });
+      document.getElementById('resetPasswordBox').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var idVal = document.getElementById('rstIdentifier').value;
+        var newPw = document.getElementById('rstNewPass').value;
+        var r = FilterStore.resetPasswordByIdentifier(idVal, newPw);
+        if (!r.ok) {
+          showAlert(r.message, false);
+        } else {
+          showAlert('Đổi mật khẩu mới thành công! Bạn có thể đăng nhập bằng mật khẩu vừa đặt.', true);
+          document.getElementById('loginIdentifier').value = idVal;
+          document.getElementById('resetPasswordBox').style.display = 'none';
+        }
+      });
+
+      // Quick VIP & Social Login
+      function finishQuickLogin() {
+        var vip = FilterStore.loginDemoVip();
+        showAlert('Đã đăng nhập tài khoản ' + vip.fullName + ' (' + vip.tier + ')!', true);
+        setTimeout(function () { window.location.href = nextUrl; }, 550);
+      }
+      document.getElementById('btnDemoVipLogin').addEventListener('click', finishQuickLogin);
+      document.getElementById('btnGoogleQuick').addEventListener('click', finishQuickLogin);
+      document.getElementById('btnFbQuick').addEventListener('click', finishQuickLogin);
+    })();
+  </script>
+</body>
+</html>

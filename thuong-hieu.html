@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gian Hàng Thương Hiệu Mỹ Phẩm Chính Hãng — FILTER Beauty</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="siteHeaderHost"></div>
+
+  <main class="container">
+    <!-- Eye-Catching Brand Hero Banner -->
+    <section class="page-hero page-hero--tall">
+      <img class="page-hero__bg" src="assets/images/banner-brands.jpg" alt="Gian hàng thương hiệu mỹ phẩm chính hãng Filter">
+      <div class="page-hero__scrim"></div>
+      <div class="page-hero__content">
+        <nav class="breadcrumb"><a href="index.html">Trang chủ</a><span>/</span><span>Thương hiệu chính hãng</span></nav>
+        <span class="page-hero__eyebrow">100% Phân phối trực tiếp • Tem phụ &amp; Hóa đơn VAT</span>
+        <h1 class="page-hero__title">Thương Hiệu Mỹ Phẩm &amp; Dược Mỹ Phẩm — <em>Bảo Chứng Chính Ngạch</em></h1>
+        <p class="page-hero__desc">Quy tụ hai nhánh nghiên cứu độc quyền Filter Lab &amp; Filter Derma cùng các nhà điều chế danh tiếng từ Pháp, Hàn Quốc, Nhật Bản và Thụy Sĩ.</p>
+        <div class="page-hero__chips" id="brandOriginChips">
+          <button type="button" class="hero-chip is-active" data-origin="">Tất cả 8 Thương hiệu</button>
+          <button type="button" class="hero-chip" data-origin="Filter">Độc quyền Filter</button>
+          <button type="button" class="hero-chip" data-origin="Hàn Quốc">Hàn Quốc</button>
+          <button type="button" class="hero-chip" data-origin="Pháp">Pháp</button>
+          <button type="button" class="hero-chip" data-origin="Khác">Nhật Bản &amp; Thụy Sĩ</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="brandShowcasesWrap"></div>
+  </main>
+
+  <div id="siteFooterHost"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script>
+    (function () {
+      FilterUI.mountShell('brands');
+
+      function renderBrands(originFilter) {
+        var list = FILTER_DATA.brands.filter(function (b) {
+          if (!originFilter) return true;
+          if (originFilter === 'Filter') return b.id.indexOf('filter') === 0;
+          if (originFilter === 'Khác') return b.origin.indexOf('Nhật') >= 0 || b.origin.indexOf('Thụy Sĩ') >= 0;
+          return b.origin.indexOf(originFilter) >= 0;
+        });
+
+        document.getElementById('brandShowcasesWrap').innerHTML = list.map(function (b) {
+          var bProds = FILTER_DATA.products.filter(function (p) { return p.brandId === b.id; }).slice(0, 4);
+          return (
+            '<section class="section-card">' +
+              '<div class="section-head">' +
+                '<div class="section-head__title-wrap">' +
+                  '<span class="section-head__accent"></span>' +
+                  '<div>' +
+                    '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                      '<h2 class="section-head__title">' + b.name + '</h2>' +
+                      '<span class="pdp-brand-pill">' + b.origin + '</span>' +
+                      '<span class="nav-tag-pill">' + b.discountText + '</span>' +
+                    '</div>' +
+                    '<p class="section-head__sub">' + b.story + '</p>' +
+                  '</div>' +
+                '</div>' +
+                '<a href="danh-muc.html?brand=' + b.id + '" class="btn btn--sm btn--outline">Vào gian hàng ' + b.name + ' →</a>' +
+              '</div>' +
+              '<div class="product-grid product-grid--4">' +
+                bProds.map(function (p) { return FilterUI.renderProductCard(p, false); }).join('') +
+              '</div>' +
+            '</section>'
+          );
+        }).join('');
+      }
+
+      renderBrands('');
+
+      document.querySelectorAll('#brandOriginChips .hero-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#brandOriginChips .hero-chip').forEach(function (b) { b.classList.remove('is-active'); });
+          this.classList.add('is-active');
+          renderBrands(this.getAttribute('data-origin'));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

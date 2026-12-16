@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi Tiết Mỹ Phẩm Chính Hãng — FILTER Beauty &amp; Derma Clinic</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="siteHeaderHost"></div>
+
+  <main class="container">
+    <!-- Eye-Catching Visual Banner Header for Product Detail -->
+    <section class="page-hero" style="min-height:195px;margin-bottom:20px;">
+      <img class="page-hero__bg" id="pdpHeroBg" src="assets/images/banner-hero.jpg" alt="Chi tiết sản phẩm Filter">
+      <div class="page-hero__scrim"></div>
+      <div class="page-hero__content" style="padding:24px 34px;max-width:780px;">
+        <nav class="breadcrumb" id="pdpBreadcrumb"></nav>
+        <span class="page-hero__eyebrow" id="pdpHeroEyebrow">Chứng nhận Chính hãng Filter Authentic</span>
+        <h1 class="page-hero__title" id="pdpHeroHeadline" style="font-size:clamp(1.35rem,2.3vw,1.95rem);margin-bottom:4px;">Tinh Tuyển Dược Mỹ Phẩm &amp; Chăm Sóc Làn Da</h1>
+        <p class="page-hero__desc" id="pdpHeroSub" style="margin-bottom:0;font-size:0.86rem;"></p>
+      </div>
+    </section>
+
+    <!-- 3-Column Hasaki Retail Product Detail Box -->
+    <section class="pdp-top-grid" id="pdpMainContainer"></section>
+
+    <!-- Specs, Ingredients, Usage & Verified Customer Reviews -->
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start;margin-bottom:28px;" class="pdp-lower-wrap">
+      <div>
+        <section class="section-card" id="pdpDetailsSection"></section>
+
+        <section class="section-card" id="pdpReviewsSection">
+          <div class="section-head">
+            <div class="section-head__title-wrap">
+              <span class="section-head__accent"></span>
+              <div>
+                <h2 class="section-head__title">Đánh Giá Thực Tế Từ Khách Hàng Đã Mua</h2>
+                <p class="section-head__sub">Chia sẻ cảm nhận theo từng nền da để giúp cộng đồng chọn đúng sản phẩm</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="pdpReviewsList" style="margin-bottom:22px;"></div>
+
+          <form id="pdpReviewForm" style="background:var(--bg-soft-lilac);border:1px solid var(--border-subtle);border-radius:10px;padding:18px;">
+            <h3 style="font-size:1rem;margin-bottom:12px;">Gửi đánh giá trải nghiệm của bạn</h3>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="revName">Họ và tên</label>
+                <input type="text" id="revName" class="form-control" required placeholder="Ví dụ: Lê Ngọc Trâm">
+              </div>
+              <div class="form-field">
+                <label for="revSkin">Nền da của bạn</label>
+                <select id="revSkin" class="form-control">
+                  <option>Da hỗn hợp thiên dầu</option>
+                  <option>Da hỗn hợp thiên khô</option>
+                  <option>Da khô thiếu ẩm</option>
+                  <option>Da dầu mụn</option>
+                  <option>Da nhạy cảm</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="revStars">Mức độ hài lòng</label>
+                <select id="revStars" class="form-control">
+                  <option value="5">★★★★★ — Rất hài lòng (5/5)</option>
+                  <option value="4">★★★★☆ — Hài lòng (4/5)</option>
+                </select>
+              </div>
+              <div class="form-field form-field--full">
+                <label for="revComment">Cảm nhận chi tiết về kết cấu, mùi hương &amp; hiệu quả</label>
+                <textarea id="revComment" rows="3" class="form-control" required placeholder="Chia sẻ trải nghiệm thực tế sau khi sử dụng..."></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn--primary">Gửi đánh giá ngay</button>
+          </form>
+        </section>
+      </div>
+
+      <!-- Right Sidebar: Complete Your Routine -->
+      <aside class="section-card" style="position:sticky;top:122px;">
+        <h3 style="font-size:1rem;text-transform:uppercase;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--purple-100);">Gợi Ý Kết Hợp Chu Trình</h3>
+        <div id="pdpRoutineSide"></div>
+      </aside>
+    </div>
+
+    <!-- Related & Recently Viewed -->
+    <section class="section-card">
+      <div class="section-head">
+        <div class="section-head__title-wrap">
+          <span class="section-head__accent"></span>
+          <h2 class="section-head__title">Sản Phẩm Cùng Chuyên Mục Được Yêu Thích</h2>
+        </div>
+        <a href="danh-muc.html" class="section-head__more">Xem toàn bộ →</a>
+      </div>
+      <div class="product-grid" id="pdpRelatedGrid"></div>
+    </section>
+  </main>
+
+  <div id="siteFooterHost"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var key = params.get('slug') || params.get('id') || 'tinh-chat-hoa-dien-vi-filter-iris-dew-serum';
+      var product = FilterStore.findProduct(key) || FILTER_DATA.products[0];
+      var selectedVariant = 0;
+
+      FilterUI.mountShell(product.category);
+      FilterStore.pushRecent(product.id);
+      document.title = product.name + ' — FILTER Beauty Chính Hãng';
+
+      // Populate Visual Hero Header
+      var catMeta = FILTER_DATA.categories.filter(function (c) { return c.slug === product.category; })[0];
+      if (catMeta) {
+        document.getElementById('pdpHeroBg').src = catMeta.banner;
+        document.getElementById('pdpHeroEyebrow').textContent = product.brandName + ' • ' + catMeta.eyebrow;
+      }
+      document.getElementById('pdpHeroHeadline').innerHTML = product.categoryName + ' — <em>' + product.brandName + '</em>';
+      document.getElementById('pdpHeroSub').textContent = 'Mã SKU: ' + product.sku + ' • Cam kết 100% chính hãng • Giao nhanh NowFree 2H nội thành.';
+      document.getElementById('pdpBreadcrumb').innerHTML =
+        '<a href="index.html">Trang chủ</a><span>/</span>' +
+        '<a href="danh-muc.html?cat=' + product.category + '">' + product.categoryName + '</a><span>/</span>' +
+        '<span>' + product.name + '</span>';
+
+      function renderMainBox() {
+        var v = (product.variants && product.variants[selectedVariant]) || {
+          label: product.volume,
+          price: product.price,
+          oldPrice: product.oldPrice
+        };
+        var disc = FilterStore.discountPercent(v.price, v.oldPrice);
+        var savings = Math.max(0, (v.oldPrice || v.price) - v.price);
+        var gallery = product.gallery && product.gallery.length ? product.gallery : [product.image];
+
+        document.getElementById('pdpMainContainer').innerHTML =
+          '<div class="pdp-gallery">' +
+            '<div class="pdp-gallery__main">' +
+              (disc > 0 ? '<span class="product-card__discount" style="font-size:0.84rem;padding:4px 10px;">−' + disc + '%</span>' : '') +
+              '<img id="pdpActiveImg" src="' + gallery[0] + '" alt="' + product.name + '">' +
+            '</div>' +
+            '<div class="pdp-thumbs">' +
+              gallery.map(function (src, idx) {
+                return '<button type="button" class="pdp-thumb ' + (idx === 0 ? 'is-active' : '') + '" data-gsrc="' + src + '"><img src="' + src + '" alt=""></button>';
+              }).join('') +
+            '</div>' +
+          '</div>' +
+
+          '<div class="pdp-info">' +
+            '<div class="pdp-brand-line">' +
+              '<a href="danh-muc.html?brand=' + product.brandId + '" class="pdp-brand-pill">' + product.brandName + '</a>' +
+              (product.nowFree ? '<span class="badge-nowfree">NOWFREE GIAO 2H</span>' : '') +
+              '<span style="font-size:0.78rem;color:var(--ink-muted);">SKU: ' + product.sku + '</span>' +
+            '</div>' +
+            '<h2 class="pdp-title">' + product.name + '</h2>' +
+            '<div class="pdp-stats">' +
+              '<span class="rating-pill" style="font-size:0.92rem;">★★★★★ ' + product.rating.toFixed(1) + '</span>' +
+              '<a href="#pdpReviewsSection" style="text-decoration:underline;color:var(--purple-700);font-weight:600;">' + product.reviewsCount + ' đánh giá</a>' +
+              '<span>•</span>' +
+              '<span>Đã bán <strong>' + product.soldText + '</strong></span>' +
+              '<span>•</span>' +
+              '<span style="color:var(--purple-700);font-weight:700;">Còn hàng tại 18 cửa hàng</span>' +
+            '</div>' +
+
+            '<div class="pdp-price-box">' +
+              '<div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;">' +
+                '<span class="pdp-price-now">' + FilterStore.formatVnd(v.price) + '</span>' +
+                (v.oldPrice > v.price ? '<span class="pdp-price-old">' + FilterStore.formatVnd(v.oldPrice) + '</span>' : '') +
+              '</div>' +
+              '<div style="font-size:0.81rem;color:var(--purple-800);margin-top:4px;font-weight:600;">' +
+                'Giá đã bao gồm VAT • Tiết kiệm ngay <strong>' + FilterStore.formatVnd(savings) + '</strong> (' + disc + '%)' +
+              '</div>' +
+            '</div>' +
+
+            (product.gift
+              ? '<div style="background:var(--gold-100);border:1px solid var(--gold-300);padding:10px 14px;border-radius:8px;font-size:0.84rem;color:var(--purple-900);margin-bottom:15px;">' +
+                '<strong>🎁 Quà tặng độc quyền Filter:</strong> ' + product.gift + ' (Tự động thêm khi đóng gói)' +
+                '</div>'
+              : '') +
+
+            '<div class="pdp-variant-group">' +
+              '<div class="pdp-variant-label">Chọn dung tích / phân loại:</div>' +
+              '<div class="variant-options">' +
+                (product.variants || []).map(function (vr, idx) {
+                  return '<button type="button" class="variant-btn ' + (idx === selectedVariant ? 'is-active' : '') + '" data-vidx="' + idx + '">' + vr.label + '</button>';
+                }).join('') +
+              '</div>' +
+            '</div>' +
+
+            '<div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap;">' +
+              '<span style="font-size:0.84rem;font-weight:700;color:var(--ink-strong);">Số lượng:</span>' +
+              '<div class="qty-stepper">' +
+                '<button type="button" id="pdpQtyMinus">−</button>' +
+                '<input type="text" id="pdpQtyInput" value="1" readonly>' +
+                '<button type="button" id="pdpQtyPlus">+</button>' +
+              '</div>' +
+              '<span style="font-size:0.8rem;color:var(--ink-secondary);">Phù hợp: ' + product.skinTypes.join(', ') + '</span>' +
+            '</div>' +
+
+            '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+              '<button type="button" id="btnPdpAddCart" class="btn btn--primary" style="flex:1;padding:13px 20px;">+ Thêm Vào Giỏ Hàng</button>' +
+              '<button type="button" id="btnPdpBuyNow" class="btn btn--berry" style="flex:1;padding:13px 20px;">Mua Ngay Giao 2H</button>' +
+              '<button type="button" id="btnPdpWish" class="btn btn--outline" style="padding:13px 16px;" title="Lưu yêu thích">♥</button>' +
+            '</div>' +
+          '</div>' +
+
+          '<aside class="pdp-policy-card">' +
+            '<h3 style="font-size:0.92rem;text-transform:uppercase;color:var(--purple-800);margin-bottom:8px;">Bảo Chứng Filter Care</h3>' +
+            '<ul class="policy-list">' +
+              '<li><strong>100% Chính Hãng:</strong><span>Đền bù 200% giá trị nếu phát hiện hàng không chuẩn nguồn gốc.</span></li>' +
+              '<li><strong>NowFree 2H:</strong><span>Nhận hàng siêu tốc trong 2 giờ tại TP.HCM, Hà Nội, Đà Nẵng, Cần Thơ cho đơn từ 90K.</span></li>' +
+              '<li><strong>Đổi trả 14 ngày:</strong><span>Hỗ trợ đổi trả miễn phí kể cả khi da bị kích ứng có xác nhận chuyên viên.</span></li>' +
+              '<li><strong>Tư vấn Dược sĩ:</strong><span>Chat hoặc gọi 1800 6879 để được hướng dẫn kết hợp hoạt chất an toàn.</span></li>' +
+            '</ul>' +
+          '</aside>';
+
+        // Bind gallery thumbs
+        document.querySelectorAll('.pdp-thumb').forEach(function (tb) {
+          tb.addEventListener('click', function () {
+            document.querySelectorAll('.pdp-thumb').forEach(function (x) { x.classList.remove('is-active'); });
+            this.classList.add('is-active');
+            document.getElementById('pdpActiveImg').src = this.getAttribute('data-gsrc');
+          });
+        });
+
+        // Bind variant buttons
+        document.querySelectorAll('.variant-btn').forEach(function (vb) {
+          vb.addEventListener('click', function () {
+            selectedVariant = parseInt(this.getAttribute('data-vidx'), 10);
+            renderMainBox();
+          });
+        });
+
+        var qIn = document.getElementById('pdpQtyInput');
+        document.getElementById('pdpQtyMinus').addEventListener('click', function () {
+          qIn.value = Math.max(1, parseInt(qIn.value, 10) - 1);
+        });
+        document.getElementById('pdpQtyPlus').addEventListener('click', function () {
+          qIn.value = Math.min(20, parseInt(qIn.value, 10) + 1);
+        });
+        document.getElementById('btnPdpAddCart').addEventListener('click', function () {
+          FilterStore.addToCart(product.id, selectedVariant, parseInt(qIn.value, 10));
+          FilterStore.openDrawer();
+        });
+        document.getElementById('btnPdpBuyNow').addEventListener('click', function () {
+          FilterStore.addToCart(product.id, selectedVariant, parseInt(qIn.value, 10));
+          window.location.href = 'gio-hang.html';
+        });
+        document.getElementById('btnPdpWish').addEventListener('click', function () {
+          FilterStore.toggleWish(product.id);
+        });
+      }
+
+      renderMainBox();
+
+      // Detailed Specs, Story, Ingredients, Usage
+      document.getElementById('pdpDetailsSection').innerHTML =
+        '<div class="section-head"><div class="section-head__title-wrap"><span class="section-head__accent"></span><h2 class="section-head__title">Thông Tin Chi Tiết &amp; Bảng Thành Phần</h2></div></div>' +
+        '<table class="spec-table" style="margin-bottom:20px;">' +
+          '<tr><th>Thương hiệu</th><td>' + product.brandName + '</td></tr>' +
+          '<tr><th>Danh mục</th><td>' + product.categoryName + '</td></tr>' +
+          '<tr><th>Mã sản phẩm (SKU)</th><td>' + product.sku + '</td></tr>' +
+          '<tr><th>Quy cách / Dung tích</th><td>' + product.volume + '</td></tr>' +
+          '<tr><th>Loại da khuyên dùng</th><td>' + product.skinTypes.join(' • ') + '</td></tr>' +
+          '<tr><th>Giải pháp chính</th><td>' + product.concerns.join(' • ') + '</td></tr>' +
+        '</table>' +
+        '<h3 style="font-size:1.05rem;margin-bottom:8px;">1. Hiệu quả &amp; Điểm khác biệt nổi bật</h3>' +
+        '<p style="margin-bottom:16px;">' + product.shortDesc + '</p>' +
+        '<h3 style="font-size:1.05rem;margin-bottom:8px;">2. Bảng thành phần chủ đạo (INCI)</h3>' +
+        '<div style="background:var(--bg-soft-lilac);border-left:4px solid var(--purple-600);padding:12px 16px;border-radius:6px;margin-bottom:16px;font-size:0.88rem;">' + product.ingredients + '</div>' +
+        '<h3 style="font-size:1.05rem;margin-bottom:8px;">3. Hướng dẫn sử dụng chuẩn chuyên gia da liễu</h3>' +
+        '<p style="margin-bottom:0;">' + product.usage + '</p>';
+
+      // Companion Routine Sidebar
+      var companions = FILTER_DATA.products.filter(function (p) { return p.id !== product.id; }).slice(0, 4);
+      document.getElementById('pdpRoutineSide').innerHTML = companions.map(function (cp) {
+        return (
+          '<div style="display:grid;grid-template-columns:62px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--purple-100);">' +
+            '<a href="san-pham.html?slug=' + cp.slug + '"><img src="' + cp.image + '" alt="" style="width:62px;height:62px;border-radius:7px;object-fit:cover;"></a>' +
+            '<div>' +
+              '<a href="san-pham.html?slug=' + cp.slug + '" style="font-size:0.81rem;font-weight:700;color:var(--ink-heading);display:block;margin-bottom:3px;">' + cp.name.slice(0, 48) + '...</a>' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+                '<strong style="font-size:0.84rem;color:var(--berry-600);">' + FilterStore.formatVnd(cp.price) + '</strong>' +
+                '<button type="button" class="btn-cart-add" style="padding:4px 8px;font-size:0.72rem;" onclick="FilterStore.addToCart(\'' + cp.id + '\',0,1)">+ Thêm</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+
+      // Reviews list + submit
+      function renderReviews() {
+        var revs = FilterStore.getReviews(product.id);
+        if (!revs.length) {
+          revs = [
+            {
+              author: 'Đặng Ngọc Phương Vy',
+              skinType: product.skinTypes[0] || 'Mọi loại da',
+              rating: 5,
+              date: '02/12/2026',
+              verified: true,
+              comment: 'Sản phẩm chính hãng có tem phụ tiếng Việt rõ ràng, đóng gói hộp tím chống sốc cực kỳ cẩn thận. Dùng tuần đầu đã thấy bề mặt da ẩm mượt hơn rõ!'
+            }
+          ];
+        }
+        document.getElementById('pdpReviewsList').innerHTML = revs.map(function (r) {
+          return (
+            '<div style="padding:14px 0;border-bottom:1px solid var(--purple-100);">' +
+              '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:5px;">' +
+                '<div>' +
+                  '<strong style="color:var(--ink-heading);">' + r.author + '</strong> ' +
+                  '<span class="nav-tag-pill" style="margin-left:6px;">Đã mua tại Filter</span> ' +
+                  '<span style="font-size:0.76rem;color:var(--purple-700);background:var(--purple-100);padding:2px 8px;border-radius:99px;margin-left:4px;">' + r.skinType + '</span>' +
+                '</div>' +
+                '<span style="font-size:0.78rem;color:var(--ink-muted);">' + r.date + '</span>' +
+              '</div>' +
+              '<div style="color:var(--gold-500);font-size:0.86rem;margin-bottom:4px;">' + '★★★★★'.slice(0, r.rating) + '</div>' +
+              '<p style="margin:0;font-size:0.88rem;">' + r.comment + '</p>' +
+            '</div>'
+          );
+        }).join('');
+      }
+      renderReviews();
+
+      document.getElementById('pdpReviewForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        FilterStore.addReview({
+          productId: product.id,
+          author: document.getElementById('revName').value.trim(),
+          skinType: document.getElementById('revSkin').value,
+          rating: parseInt(document.getElementById('revStars').value, 10),
+          date: '07/12/2026',
+          verified: true,
+          comment: document.getElementById('revComment').value.trim()
+        });
+        this.reset();
+        renderReviews();
+      });
+
+      // Related products
+      var related = FILTER_DATA.products.filter(function (p) {
+        return p.category === product.category && p.id !== product.id;
+      });
+      if (related.length < 5) {
+        related = related.concat(FILTER_DATA.products.filter(function (p) { return p.id !== product.id; })).slice(0, 5);
+      }
+      document.getElementById('pdpRelatedGrid').innerHTML = related.slice(0, 5).map(function (p) {
+        return FilterUI.renderProductCard(p, false);
+      }).join('');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cẩm Nang Làm Đẹp &amp; Khoa Học Làn Da — FILTER Journal</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="siteHeaderHost"></div>
+
+  <main class="container">
+    <!-- Editorial Visual Hero Banner -->
+    <section class="page-hero page-hero--tall">
+      <img class="page-hero__bg" src="assets/images/banner-journal.jpg" alt="Cẩm nang làm đẹp và da liễu Filter">
+      <div class="page-hero__scrim"></div>
+      <div class="page-hero__content">
+        <nav class="breadcrumb"><a href="index.html">Trang chủ</a><span>/</span><span>Cẩm nang da liễu</span></nav>
+        <span class="page-hero__eyebrow">Biên tập bởi Hội đồng Bác sĩ &amp; Chuyên gia Filter</span>
+        <h1 class="page-hero__title">Tạp Chí Khoa Học Làn Da — <em>Hiểu Đúng Hoạt Chất, Đẹp Bền Vững</em></h1>
+        <p class="page-hero__desc">Giải mã bảng thành phần Niacinamide, PHA, Retinol, nghệ thuật đắp mặt nạ phân vùng và kỹ thuật đi máy nâng cơ EMS chuẩn y khoa.</p>
+        <div class="page-hero__chips">
+          <span class="hero-chip">✦ Phân tích hoạt chất INCI</span>
+          <span class="hero-chip">✦ Chu trình sáng &amp; tối</span>
+          <span class="hero-chip">✦ Hướng dẫn thiết bị làm đẹp</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Article Reader Spotlight -->
+    <section class="section-card" id="articleReaderSection"></section>
+
+    <!-- All Dermatology Articles Grid -->
+    <section class="section-card">
+      <div class="section-head">
+        <div class="section-head__title-wrap">
+          <span class="section-head__accent"></span>
+          <h2 class="section-head__title">Tất Cả Chuyên Đề Chăm Sóc Da Mới Nhất</h2>
+        </div>
+      </div>
+      <div class="journal-grid" id="journalAllGrid"></div>
+    </section>
+  </main>
+
+  <div id="siteFooterHost"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script>
+    (function () {
+      FilterUI.mountShell('journal');
+      var params = new URLSearchParams(window.location.search);
+      var currentId = params.get('article') || FILTER_DATA.articles[0].id;
+
+      function renderReader(id) {
+        var art = FILTER_DATA.articles.filter(function (a) { return a.id === id; })[0] || FILTER_DATA.articles[0];
+        var relProducts = (art.relatedIds || []).map(FilterStore.findProduct).filter(Boolean);
+
+        document.getElementById('articleReaderSection').innerHTML =
+          '<div style="display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center;margin-bottom:22px;" class="journal-spotlight">' +
+            '<img src="' + art.image + '" alt="' + art.title + '" style="width:100%;border-radius:12px;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--border-subtle);">' +
+            '<div>' +
+              '<span class="journal-card__tag">' + art.tag + ' • Bài viết tiêu điểm</span>' +
+              '<h2 style="font-size:1.5rem;margin-bottom:10px;">' + art.title + '</h2>' +
+              '<div style="font-size:0.8rem;color:var(--ink-muted);margin-bottom:12px;">' + art.author + ' • Xuất bản ' + art.date + ' • ' + art.readTime + '</div>' +
+              '<p style="font-weight:600;color:var(--ink-strong);">' + art.excerpt + '</p>' +
+              '<p style="font-size:0.92rem;margin-bottom:0;">' + art.content + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<div style="border-top:1px solid var(--purple-100);padding-top:16px;">' +
+            '<h3 style="font-size:0.96rem;text-transform:uppercase;margin-bottom:12px;">Sản phẩm được chuyên gia nhắc tới trong bài viết</h3>' +
+            '<div class="product-grid product-grid--4">' +
+              relProducts.map(function (p) { return FilterUI.renderProductCard(p, false); }).join('') +
+            '</div>' +
+          '</div>';
+      }
+
+      renderReader(currentId);
+
+      document.getElementById('journalAllGrid').innerHTML = FILTER_DATA.articles.map(function (a) {
+        return (
+          '<article class="journal-card">' +
+            '<a href="cam-nang.html?article=' + a.id + '" class="journal-card__img"><img src="' + a.image + '" alt="' + a.title + '"></a>' +
+            '<div class="journal-card__body">' +
+              '<span class="journal-card__tag">' + a.tag + '</span>' +
+              '<a href="cam-nang.html?article=' + a.id + '" class="journal-card__title">' + a.title + '</a>' +
+              '<p style="font-size:0.83rem;color:var(--ink-secondary);flex:1;">' + a.excerpt + '</p>' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--purple-100);">' +
+                '<span style="font-size:0.76rem;color:var(--ink-muted);">' + a.readTime + '</span>' +
+                '<a href="cam-nang.html?article=' + a.id + '" style="font-size:0.82rem;font-weight:700;color:var(--purple-700);">Đọc chi tiết →</a>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+    })();
+  </script>
+</body>
+</html>

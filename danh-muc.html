@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh Mục Mỹ Phẩm Chính Hãng &amp; Bộ Lọc Chuyên Sâu — FILTER Beauty</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="siteHeaderHost"></div>
+
+  <main class="container">
+    <!-- Dynamic Visual Page Hero Title Banner -->
+    <section class="page-hero" id="catalogHeroBanner">
+      <img class="page-hero__bg" id="catHeroImg" src="assets/images/banner-hero.jpg" alt="Danh mục mỹ phẩm Filter">
+      <div class="page-hero__scrim"></div>
+      <div class="page-hero__content">
+        <nav class="breadcrumb" aria-label="Đường dẫn">
+          <a href="index.html">Trang chủ</a>
+          <span>/</span>
+          <span id="catBreadcrumbName">Tất cả mỹ phẩm Filter</span>
+        </nav>
+        <span class="page-hero__eyebrow" id="catHeroEyebrow">Chuẩn chính hãng 100% • Giao nhanh 2H</span>
+        <h1 class="page-hero__title" id="catHeroTitle">Siêu Thị Mỹ Phẩm &amp; Dược Mỹ Phẩm — <em>Sắc Tím Tinh Tuyển</em></h1>
+        <p class="page-hero__desc" id="catHeroDesc">Khám phá trọn bộ Serum, Nước hoa hồng, Sữa rửa mặt, Tẩy da chết, Mặt nạ dưỡng da và Thiết bị nâng cơ được kiểm định bởi Hội đồng Da liễu Filter.</p>
+        <div class="page-hero__chips" id="catHeroChips"></div>
+      </div>
+    </section>
+
+    <div class="catalog-layout">
+      <!-- Left Sticky Multi-Faceted Filter Sidebar -->
+      <aside class="filter-panel" aria-label="Bộ lọc sản phẩm">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--purple-200);">
+          <strong style="font-size:0.95rem;color:var(--ink-heading);text-transform:uppercase;">Bộ Lọc Mỹ Phẩm</strong>
+          <button type="button" id="btnResetFilters" style="background:none;border:none;font-size:0.78rem;font-weight:700;color:var(--berry-600);">Xóa tất cả</button>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group__title">Danh mục chuyên biệt</div>
+          <div id="filterCatList"></div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group__title">Khoảng giá ưu đãi</div>
+          <label class="filter-check"><span class="filter-check__left"><input type="radio" name="priceRange" value="" checked> Tất cả mức giá</span></label>
+          <label class="filter-check"><span class="filter-check__left"><input type="radio" name="priceRange" value="0-200000"> Dưới 200.000₫</span></label>
+          <label class="filter-check"><span class="filter-check__left"><input type="radio" name="priceRange" value="200000-320000"> 200.000₫ – 320.000₫</span></label>
+          <label class="filter-check"><span class="filter-check__left"><input type="radio" name="priceRange" value="320000-600000"> 320.000₫ – 600.000₫</span></label>
+          <label class="filter-check"><span class="filter-check__left"><input type="radio" name="priceRange" value="600000-9999999"> Trên 600.000₫</span></label>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group__title">Thương hiệu</div>
+          <div id="filterBrandList"></div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group__title">Loại da phù hợp</div>
+          <div id="filterSkinList"></div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group__title">Công dụng chuyên sâu</div>
+          <div id="filterConcernList"></div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group__title">Đặc quyền đơn hàng</div>
+          <label class="filter-check"><span class="filter-check__left"><input type="checkbox" id="chkOnlyFlash"> Đang Flash Deal giá sốc</span></label>
+          <label class="filter-check"><span class="filter-check__left"><input type="checkbox" id="chkOnlyGift"> Có Quà tặng kèm đơn</span></label>
+        </div>
+      </aside>
+
+      <!-- Right Product Listing & Sort Toolbar -->
+      <section aria-label="Danh sách sản phẩm">
+        <div class="sort-toolbar">
+          <div class="sort-toolbar__left">
+            <span style="font-size:0.84rem;font-weight:700;color:var(--ink-strong);margin-right:4px;">Sắp xếp:</span>
+            <button type="button" class="pill-tab is-active" data-sort="popular">Bán chạy nhất</button>
+            <button type="button" class="pill-tab" data-sort="new">Mới ra mắt</button>
+            <button type="button" class="pill-tab" data-sort="price-asc">Giá thấp → cao</button>
+            <button type="button" class="pill-tab" data-sort="price-desc">Giá cao → thấp</button>
+            <button type="button" class="pill-tab" data-sort="discount">Giảm giá sâu</button>
+          </div>
+          <div style="font-size:0.85rem;font-weight:700;color:var(--purple-800);">
+            Hiển thị <span id="catalogResultCount" class="tabular">0</span> sản phẩm
+          </div>
+        </div>
+
+        <div class="active-filters" id="activeFilterChips"></div>
+        <div class="product-grid product-grid--4" id="catalogProductGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="siteFooterHost"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var state = {
+        cat: params.get('cat') || '',
+        brand: params.get('brand') ? [params.get('brand')] : [],
+        q: params.get('q') || '',
+        priceRange: '',
+        skins: [],
+        concerns: [],
+        onlyFlash: false,
+        onlyGift: false,
+        sort: 'popular'
+      };
+
+      FilterUI.mountShell(state.cat || 'catalog');
+      if (state.q) {
+        var sIn = document.getElementById('globalSearchInput');
+        if (sIn) sIn.value = state.q;
+      }
+
+      // Render Category radio/links
+      var catListEl = document.getElementById('filterCatList');
+      var allCatCount = FILTER_DATA.products.length;
+      var catHtml =
+        '<label class="filter-check"><span class="filter-check__left"><input type="radio" name="catRadio" value="" ' + (!state.cat ? 'checked' : '') + '> Tất cả mỹ phẩm</span><span class="filter-check__count">' + allCatCount + '</span></label>';
+      FILTER_DATA.categories.forEach(function (c) {
+        var cnt = FILTER_DATA.products.filter(function (p) { return p.category === c.slug; }).length;
+        catHtml +=
+          '<label class="filter-check"><span class="filter-check__left"><input type="radio" name="catRadio" value="' + c.slug + '" ' + (state.cat === c.slug ? 'checked' : '') + '> ' + c.name + '</span><span class="filter-check__count">' + cnt + '</span></label>';
+      });
+      catListEl.innerHTML = catHtml;
+
+      // Brands
+      document.getElementById('filterBrandList').innerHTML = FILTER_DATA.brands.map(function (b) {
+        var cnt = FILTER_DATA.products.filter(function (p) { return p.brandId === b.id; }).length;
+        var checked = state.brand.indexOf(b.id) >= 0 ? 'checked' : '';
+        return '<label class="filter-check"><span class="filter-check__left"><input type="checkbox" name="brandChk" value="' + b.id + '" ' + checked + '> ' + b.name + '</span><span class="filter-check__count">' + cnt + '</span></label>';
+      }).join('');
+
+      // Skin Types
+      var skinOptions = ['Mọi loại da', 'Da dầu mụn', 'Da khô thiếu ẩm', 'Da hỗn hợp', 'Da nhạy cảm'];
+      document.getElementById('filterSkinList').innerHTML = skinOptions.map(function (sk) {
+        return '<label class="filter-check"><span class="filter-check__left"><input type="checkbox" name="skinChk" value="' + sk + '"> ' + sk + '</span></label>';
+      }).join('');
+
+      // Concerns
+      var concernOptions = ['Cấp ẩm phục hồi', 'Sáng da mờ thâm', 'Làm sạch sâu', 'Thu nhỏ lỗ chân lông', 'Ngừa lão hóa nâng cơ', 'Làm dịu da'];
+      document.getElementById('filterConcernList').innerHTML = concernOptions.map(function (cn) {
+        return '<label class="filter-check"><span class="filter-check__left"><input type="checkbox" name="concernChk" value="' + cn + '"> ' + cn + '</span></label>';
+      }).join('');
+
+      function updateHeroBanner() {
+        var catObj = null;
+        for (var i = 0; i < FILTER_DATA.categories.length; i++) {
+          if (FILTER_DATA.categories[i].slug === state.cat) catObj = FILTER_DATA.categories[i];
+        }
+        var img = document.getElementById('catHeroImg');
+        var bc = document.getElementById('catBreadcrumbName');
+        var eye = document.getElementById('catHeroEyebrow');
+        var title = document.getElementById('catHeroTitle');
+        var desc = document.getElementById('catHeroDesc');
+        var chips = document.getElementById('catHeroChips');
+
+        if (catObj) {
+          img.src = catObj.banner;
+          bc.textContent = catObj.name;
+          eye.textContent = catObj.eyebrow;
+          title.innerHTML = catObj.heroTitle;
+          desc.textContent = catObj.heroDesc;
+          chips.innerHTML = catObj.highlights.map(function (h) {
+            return '<span class="hero-chip">✦ ' + h + '</span>';
+          }).join('');
+        } else if (state.brand.length === 1) {
+          var br = FILTER_DATA.brands.filter(function (b) { return b.id === state.brand[0]; })[0];
+          if (br) {
+            img.src = br.cover;
+            bc.textContent = 'Gian hàng ' + br.name;
+            eye.textContent = br.badge + ' • ' + br.origin;
+            title.innerHTML = 'Gian Hàng Chính Hãng <em>' + br.name + '</em>';
+            desc.textContent = br.story;
+            chips.innerHTML = '<span class="hero-chip">' + br.discountText + '</span><span class="hero-chip">Freeship NowFree 2H</span>';
+          }
+        } else {
+          img.src = 'assets/images/banner-hero.jpg';
+          bc.textContent = state.q ? ('Tìm kiếm: "' + state.q + '"') : 'Tất cả mỹ phẩm Filter';
+          eye.textContent = 'Chuẩn chính hãng 100% • Giao nhanh 2H';
+          title.innerHTML = state.q
+            ? ('Kết Quả Tìm Kiếm Cho <em>"' + state.q + '"</em>')
+            : 'Siêu Thị Mỹ Phẩm &amp; Dược Mỹ Phẩm — <em>Sắc Tím Tinh Tuyển</em>';
+          desc.textContent = 'Khám phá trọn bộ Serum, Nước hoa hồng, Sữa rửa mặt, Tẩy da chết, Mặt nạ dưỡng da và Thiết bị nâng cơ được kiểm định bởi Hội đồng Da liễu Filter.';
+          chips.innerHTML = FILTER_DATA.categories.map(function (c) {
+            return '<a href="danh-muc.html?cat=' + c.slug + '" class="hero-chip">' + c.shortName + '</a>';
+          }).join('');
+        }
+      }
+
+      function applyFilters() {
+        updateHeroBanner();
+        var list = FILTER_DATA.products.filter(function (p) {
+          if (state.cat && p.category !== state.cat) return false;
+          if (state.brand.length && state.brand.indexOf(p.brandId) < 0) return false;
+          if (state.q) {
+            var kw = state.q.toLowerCase();
+            var hay = (p.name + ' ' + p.brandName + ' ' + p.categoryName + ' ' + p.ingredients + ' ' + p.shortDesc).toLowerCase();
+            if (hay.indexOf(kw) < 0) return false;
+          }
+          if (state.priceRange) {
+            var parts = state.priceRange.split('-');
+            var minP = Number(parts[0]);
+            var maxP = Number(parts[1]);
+            if (p.price < minP || p.price > maxP) return false;
+          }
+          if (state.skins.length) {
+            var hasSkin = state.skins.some(function (s) { return p.skinTypes.indexOf(s) >= 0; });
+            if (!hasSkin) return false;
+          }
+          if (state.concerns.length) {
+            var hasCon = state.concerns.some(function (c) { return p.concerns.indexOf(c) >= 0; });
+            if (!hasCon) return false;
+          }
+          if (state.onlyFlash && !p.isFlash) return false;
+          if (state.onlyGift && !p.gift) return false;
+          return true;
+        });
+
+        list.sort(function (a, b) {
+          if (state.sort === 'price-asc') return a.price - b.price;
+          if (state.sort === 'price-desc') return b.price - a.price;
+          if (state.sort === 'new') return (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0);
+          if (state.sort === 'discount') {
+            return FilterStore.discountPercent(b.price, b.oldPrice) - FilterStore.discountPercent(a.price, a.oldPrice);
+          }
+          return b.reviewsCount - a.reviewsCount;
+        });
+
+        document.getElementById('catalogResultCount').textContent = list.length;
+
+        // Render active chips
+        var chipBits = [];
+        if (state.q) chipBits.push('<span class="active-filter-chip">Từ khóa: ' + state.q + '</span>');
+        if (state.cat) chipBits.push('<span class="active-filter-chip">Danh mục: ' + state.cat + '</span>');
+        state.brand.forEach(function (b) { chipBits.push('<span class="active-filter-chip">Hãng: ' + b.toUpperCase() + '</span>'); });
+        state.skins.forEach(function (s) { chipBits.push('<span class="active-filter-chip">' + s + '</span>'); });
+        state.concerns.forEach(function (c) { chipBits.push('<span class="active-filter-chip">' + c + '</span>'); });
+        document.getElementById('activeFilterChips').innerHTML = chipBits.join('');
+
+        var grid = document.getElementById('catalogProductGrid');
+        if (!list.length) {
+          grid.innerHTML =
+            '<div style="grid-column:1/-1;background:#FFF;border:1px solid var(--border-subtle);border-radius:12px;padding:44px 20px;text-align:center;">' +
+              '<h3 style="margin-bottom:8px;">Chưa có sản phẩm khớp đồng thời tất cả bộ lọc đã chọn</h3>' +
+              '<p style="color:var(--ink-secondary);margin-bottom:16px;">Bạn hãy thử nới rộng khoảng giá hoặc xóa bớt điều kiện lọc để xem thêm gợi ý phù hợp.</p>' +
+              '<button type="button" class="btn btn--primary" onclick="document.getElementById(\'btnResetFilters\').click()">Xem lại toàn bộ mỹ phẩm</button>' +
+            '</div>';
+          return;
+        }
+        grid.innerHTML = list.map(function (p) { return FilterUI.renderProductCard(p, p.isFlash); }).join('');
+      }
+
+      // Bind inputs
+      document.querySelectorAll('input[name="catRadio"]').forEach(function (el) {
+        el.addEventListener('change', function () { state.cat = this.value; applyFilters(); });
+      });
+      document.querySelectorAll('input[name="priceRange"]').forEach(function (el) {
+        el.addEventListener('change', function () { state.priceRange = this.value; applyFilters(); });
+      });
+      function collectChecked(name) {
+        var arr = [];
+        document.querySelectorAll('input[name="' + name + '"]:checked').forEach(function (c) { arr.push(c.value); });
+        return arr;
+      }
+      document.querySelectorAll('input[name="brandChk"]').forEach(function (el) {
+        el.addEventListener('change', function () { state.brand = collectChecked('brandChk'); applyFilters(); });
+      });
+      document.querySelectorAll('input[name="skinChk"]').forEach(function (el) {
+        el.addEventListener('change', function () { state.skins = collectChecked('skinChk'); applyFilters(); });
+      });
+      document.querySelectorAll('input[name="concernChk"]').forEach(function (el) {
+        el.addEventListener('change', function () { state.concerns = collectChecked('concernChk'); applyFilters(); });
+      });
+      document.getElementById('chkOnlyFlash').addEventListener('change', function () { state.onlyFlash = this.checked; applyFilters(); });
+      document.getElementById('chkOnlyGift').addEventListener('change', function () { state.onlyGift = this.checked; applyFilters(); });
+
+      document.querySelectorAll('[data-sort]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-sort]').forEach(function (b) { b.classList.remove('is-active'); });
+          this.classList.add('is-active');
+          state.sort = this.getAttribute('data-sort');
+          applyFilters();
+        });
+      });
+
+      document.getElementById('btnResetFilters').addEventListener('click', function () {
+        state = { cat: '', brand: [], q: '', priceRange: '', skins: [], concerns: [], onlyFlash: false, onlyGift: false, sort: 'popular' };
+        document.querySelectorAll('.filter-panel input[type="checkbox"]').forEach(function (c) { c.checked = false; });
+        document.querySelector('input[name="catRadio"][value=""]').checked = true;
+        document.querySelector('input[name="priceRange"][value=""]').checked = true;
+        applyFilters();
+      });
+
+      applyFilters();
+    })();
+  </script>
+</body>
+</html>

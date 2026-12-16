@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tài Khoản Filter Purple Club, Yêu Thích &amp; Tra Cứu Đơn — FILTER Beauty</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="siteHeaderHost"></div>
+
+  <main class="container">
+    <!-- Eye-Catching Member Club Hero Banner -->
+    <section class="page-hero">
+      <img class="page-hero__bg" src="assets/images/banner-flash.jpg" alt="Thành viên Filter Purple Club">
+      <div class="page-hero__scrim"></div>
+      <div class="page-hero__content">
+        <nav class="breadcrumb"><a href="index.html">Trang chủ</a><span>/</span><span>Tài khoản Filter Purple Club</span></nav>
+        <span class="page-hero__eyebrow" id="accTierBadge">Hạng Amethyst VIP • Hoàn điểm 5%</span>
+        <h1 class="page-hero__title">Xin Chào, <em id="accWelcomeName">Nguyễn Minh Anh</em></h1>
+        <p class="page-hero__desc" style="margin-bottom:14px;">Quản lý hành trình giao hàng 2H, danh sách mỹ phẩm yêu thích, ví mã giảm giá và hồ sơ làn da cá nhân hóa.</p>
+        <div class="page-hero__chips" id="accountNavTabs">
+          <button type="button" class="hero-chip is-active" data-acctab="ordersTab">📦 Lịch sử &amp; Tra cứu đơn</button>
+          <button type="button" class="hero-chip" data-acctab="wishTab">♥ Sản phẩm Yêu thích</button>
+          <button type="button" class="hero-chip" data-acctab="voucherTab">🎟 Ví Voucher đã lưu</button>
+          <button type="button" class="hero-chip" data-acctab="profileTab">👤 Hồ sơ làn da &amp; Địa chỉ</button>
+          <a href="dang-nhap.html" id="accAuthActionLink" class="hero-chip" style="background:var(--berry-600);border-color:var(--berry-600);color:#FFFFFF;">Đăng nhập / Đổi tài khoản</a>
+        </div>
+      </div>
+    </section>
+
+    <div id="guestAuthBanner"></div>
+
+    <!-- Tab 1: Order History & Lookup -->
+    <section class="section-card" id="ordersTab">
+      <div class="section-head">
+        <div class="section-head__title-wrap">
+          <span class="section-head__accent"></span>
+          <div>
+            <h2 class="section-head__title">Tra Cứu &amp; Theo Dõi Đơn Hàng 2H</h2>
+            <p class="section-head__sub">Nhập mã đơn (ví dụ FLT-261204-89) hoặc xem trực tiếp danh sách đơn bên dưới</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <input type="search" id="orderSearchInput" class="form-control" placeholder="Tìm theo mã đơn FLT-..." style="min-width:220px;">
+        </div>
+      </div>
+      <div id="ordersListHost" style="display:grid;gap:16px;"></div>
+    </section>
+
+    <!-- Tab 2: Wishlist -->
+    <section class="section-card" id="wishTab" style="display:none;">
+      <div class="section-head">
+        <div class="section-head__title-wrap">
+          <span class="section-head__accent"></span>
+          <div>
+            <h2 class="section-head__title">Tủ Mỹ Phẩm Yêu Thích Của Bạn</h2>
+            <p class="section-head__sub">Lưu lại các món muốn săn sale hoặc mua định kỳ hằng tháng</p>
+          </div>
+        </div>
+      </div>
+      <div class="product-grid" id="wishProductsGrid"></div>
+    </section>
+
+    <!-- Tab 3: Saved Vouchers -->
+    <section class="section-card" id="voucherTab" style="display:none;">
+      <div class="section-head">
+        <div class="section-head__title-wrap">
+          <span class="section-head__accent"></span>
+          <div>
+            <h2 class="section-head__title">Ví Voucher Ưu Đãi Của Bạn</h2>
+            <p class="section-head__sub">Dùng ngay tại bước thanh toán để tiết kiệm tối đa</p>
+          </div>
+        </div>
+        <a href="gio-hang.html" class="btn btn--sm btn--berry">Dùng mã tại Giỏ hàng →</a>
+      </div>
+      <div class="voucher-grid" id="accountVoucherGrid"></div>
+    </section>
+
+    <!-- Tab 4: Member Profile & Skin Profile -->
+    <section class="section-card" id="profileTab" style="display:none;">
+      <div class="section-head">
+        <div class="section-head__title-wrap">
+          <span class="section-head__accent"></span>
+          <h2 class="section-head__title">Hồ Sơ Thành Viên &amp; Nền Da Cá Nhân</h2>
+        </div>
+      </div>
+      <form id="profileForm" style="max-width:740px;">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="pfName">Họ và tên thành viên</label>
+            <input type="text" id="pfName" class="form-control" required>
+          </div>
+          <div class="form-field">
+            <label for="pfPhone">Số điện thoại tích điểm</label>
+            <input type="tel" id="pfPhone" class="form-control" required>
+          </div>
+          <div class="form-field">
+            <label for="pfEmail">Email nhận hóa đơn &amp; ưu đãi</label>
+            <input type="email" id="pfEmail" class="form-control" required>
+          </div>
+          <div class="form-field">
+            <label for="pfSkin">Hồ sơ nền da hiện tại</label>
+            <input type="text" id="pfSkin" class="form-control">
+          </div>
+          <div class="form-field form-field--full">
+            <label for="pfAddr">Địa chỉ nhận hàng mặc định</label>
+            <input type="text" id="pfAddr" class="form-control" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn--primary">Lưu cập nhật hồ sơ</button>
+      </form>
+    </section>
+  </main>
+
+  <div id="siteFooterHost"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script>
+    (function () {
+      FilterUI.mountShell('account');
+
+      function activateTab(tabId) {
+        ['ordersTab', 'wishTab', 'voucherTab', 'profileTab'].forEach(function (id) {
+          document.getElementById(id).style.display = id === tabId ? 'block' : 'none';
+        });
+        document.querySelectorAll('#accountNavTabs .hero-chip').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-acctab') === tabId);
+        });
+      }
+
+      document.querySelectorAll('#accountNavTabs .hero-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activateTab(this.getAttribute('data-acctab'));
+        });
+      });
+
+      if (window.location.hash) {
+        var h = window.location.hash.replace('#', '');
+        if (['ordersTab', 'wishTab', 'voucherTab', 'profileTab'].indexOf(h) >= 0) activateTab(h);
+      }
+
+      // Session & Guest Banner check
+      var curUser = FilterStore.getCurrentUser();
+      var authActionLink = document.getElementById('accAuthActionLink');
+      var guestBanner = document.getElementById('guestAuthBanner');
+
+      if (curUser) {
+        authActionLink.textContent = 'Đăng xuất tài khoản';
+        authActionLink.onclick = function (e) {
+          e.preventDefault();
+          FilterStore.logoutUser();
+          window.location.href = 'dang-nhap.html';
+        };
+      } else {
+        authActionLink.textContent = 'Đăng nhập / Đăng ký';
+        guestBanner.innerHTML =
+          '<section class="section-card" style="background:linear-gradient(135deg,#FFFFFF 0%,var(--purple-100) 100%);border-color:var(--purple-300);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">' +
+            '<div>' +
+              '<h3 style="font-size:1.08rem;margin-bottom:4px;">Bạn đang xem ở chế độ Khách vãng lai</h3>' +
+              '<p style="margin:0;font-size:0.86rem;color:var(--ink-secondary);">Đăng nhập hoặc Tạo tài khoản mới để tích điểm hoàn tiền 5%, nhận Voucher 70.000₫ và lưu hồ sơ làn da vĩnh viễn.</p>' +
+            '</div>' +
+            '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+              '<a href="dang-nhap.html" class="btn btn--primary">Đăng nhập ngay</a>' +
+              '<a href="dang-ky.html" class="btn btn--berry">Đăng ký nhận 70K</a>' +
+            '</div>' +
+          '</section>';
+      }
+
+      // Profile load & save
+      var prof = FilterStore.getProfile();
+      document.getElementById('accWelcomeName').textContent = curUser ? curUser.fullName : 'Quý Khách Hàng';
+      document.getElementById('accTierBadge').textContent = prof.tier + ' • ' + prof.points + ' Điểm Thưởng Tím';
+      document.getElementById('pfName').value = prof.fullName;
+      document.getElementById('pfPhone').value = prof.phone;
+      document.getElementById('pfEmail').value = prof.email;
+      document.getElementById('pfSkin').value = prof.skinProfile;
+      document.getElementById('pfAddr').value = prof.address;
+
+      document.getElementById('profileForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        prof.fullName = document.getElementById('pfName').value.trim();
+        prof.phone = document.getElementById('pfPhone').value.trim();
+        prof.email = document.getElementById('pfEmail').value.trim();
+        prof.skinProfile = document.getElementById('pfSkin').value.trim();
+        prof.address = document.getElementById('pfAddr').value.trim();
+        FilterStore.saveProfile(prof);
+        document.getElementById('accWelcomeName').textContent = prof.fullName;
+      });
+
+      // Orders
+      function renderOrders(kw) {
+        var orders = FilterStore.getOrders().filter(function (o) {
+          return !kw || o.code.toLowerCase().indexOf(kw.toLowerCase()) >= 0;
+        });
+        if (!orders.length) {
+          document.getElementById('ordersListHost').innerHTML = '<p>Không tìm thấy đơn hàng khớp mã tra cứu.</p>';
+          return;
+        }
+        document.getElementById('ordersListHost').innerHTML = orders.map(function (o) {
+          return (
+            '<article style="background:var(--bg-soft-lilac);border:1px solid var(--border-regular);border-radius:10px;padding:16px 20px;">' +
+              '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--purple-200);margin-bottom:12px;">' +
+                '<div><strong style="font-size:1.02rem;color:var(--ink-heading);">Mã đơn: ' + o.code + '</strong> <span style="font-size:0.8rem;color:var(--ink-muted);margin-left:8px;">Đặt lúc ' + o.createdAt + '</span></div>' +
+                '<span class="badge-nowfree" style="font-size:0.74rem;">' + o.status + '</span>' +
+              '</div>' +
+              '<div style="margin-bottom:10px;">' +
+                o.items.map(function (it) {
+                  return '<div style="display:flex;justify-content:space-between;font-size:0.87rem;padding:4px 0;"><span>• ' + it.name + ' × <strong>' + it.qty + '</strong></span><strong class="tabular">' + FilterStore.formatVnd(it.price) + '</strong></div>';
+                }).join('') +
+              '</div>' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:10px;border-top:1px dashed var(--border-regular);font-size:0.84rem;">' +
+                '<span>Giao tới: <strong>' + o.receiver + '</strong> — ' + o.address + '</span>' +
+                '<strong style="font-size:1.12rem;color:var(--berry-600);">Tổng: ' + FilterStore.formatVnd(o.total) + '</strong>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+      renderOrders('');
+      document.getElementById('orderSearchInput').addEventListener('input', function () {
+        renderOrders(this.value.trim());
+      });
+
+      // Wishlist
+      var wishIds = FilterStore.getWish();
+      var wishProds = wishIds.map(FilterStore.findProduct).filter(Boolean);
+      document.getElementById('wishProductsGrid').innerHTML = wishProds.length
+        ? wishProds.map(function (p) { return FilterUI.renderProductCard(p, false); }).join('')
+        : '<p>Bạn chưa bấm lưu sản phẩm yêu thích nào.</p>';
+
+      // Vouchers
+      document.getElementById('accountVoucherGrid').innerHTML = FILTER_DATA.vouchers.map(FilterUI.renderVoucherTicket).join('');
+    })();
+  </script>
+</body>
+</html>

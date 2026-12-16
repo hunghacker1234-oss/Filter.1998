@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giỏ Hàng &amp; Thanh Toán Giao Nhanh 2H — FILTER Beauty</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="siteHeaderHost"></div>
+
+  <main class="container">
+    <!-- Pastel Dropper & Iris Cart Hero Banner -->
+    <section class="promo-banner" aria-label="Giỏ hàng Filter Beauty">
+      <div class="promo-banner__body">
+        <nav class="breadcrumb"><a href="index.html">Trang chủ</a><span>/</span><span>Giỏ hàng Filter Beauty</span></nav>
+        <span class="promo-banner__eyebrow">ĐÓNG GÓI HỘP TÍM CHỐNG SỐC • BẢO MẬT THANH TOÁN</span>
+        <h1 class="promo-banner__title">
+          <span>Giỏ Hàng Filter Beauty –</span>
+          <span class="promo-banner__pink">Giao Nhanh 2 Giờ</span>
+        </h1>
+        <div class="promo-banner__ticket">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.2a2.2 2.2 0 0 0 0 3.6V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.2a2.2 2.2 0 0 0 0-3.6V8z" stroke="currentColor" stroke-width="1.9"/></svg>
+          <span>Miễn phí Giao Nhanh 2H cho đơn từ 90.000đ + Áp Voucher giảm chồng</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="orderSuccessHost"></div>
+
+    <div class="checkout-grid" id="checkoutMainLayout">
+      <!-- Left: Cart Items + Delivery Info -->
+      <div>
+        <section class="section-card">
+          <div class="section-head">
+            <div class="section-head__title-wrap">
+              <span class="section-head__accent"></span>
+              <h2 class="section-head__title">Sản Phẩm Trong Giỏ Hàng</h2>
+            </div>
+            <a href="danh-muc.html" class="section-head__more">+ Chọn thêm mỹ phẩm</a>
+          </div>
+          <div id="cartProgressTip" style="margin-bottom:12px;"></div>
+          <div id="cartPageItems"></div>
+        </section>
+
+        <section class="section-card" id="checkoutFormBox">
+          <div class="section-head">
+            <div class="section-head__title-wrap">
+              <span class="section-head__accent"></span>
+              <h2 class="section-head__title">Thông Tin Nhận Hàng &amp; Phương Thức Giao</h2>
+            </div>
+          </div>
+          <form id="placeOrderForm">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="coName">Họ và tên người nhận *</label>
+                <input type="text" id="coName" class="form-control" required>
+              </div>
+              <div class="form-field">
+                <label for="coPhone">Số điện thoại liên hệ *</label>
+                <input type="tel" id="coPhone" class="form-control" required>
+              </div>
+              <div class="form-field">
+                <label for="coCity">Tỉnh / Thành phố *</label>
+                <select id="coCity" class="form-control">
+                  <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh (Hỗ trợ NowFree 2H)</option>
+                  <option value="Hà Nội">Hà Nội (Hỗ trợ NowFree 2H)</option>
+                  <option value="Đà Nẵng">Đà Nẵng (Hỗ trợ NowFree 2H)</option>
+                  <option value="Cần Thơ">Cần Thơ (Hỗ trợ NowFree 2H)</option>
+                  <option value="Tỉnh thành khác">Tỉnh / Thành phố khác (Giao nhanh 24–48H)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="coShipMode">Gói vận chuyển</label>
+                <select id="coShipMode" class="form-control">
+                  <option value="2h">NowFree Giao Siêu Tốc 2 Giờ (Miễn phí đơn ≥ 90K)</option>
+                  <option value="std">Giao Tiêu Chuẩn Tận Nơi (Miễn phí đơn ≥ 90K)</option>
+                </select>
+              </div>
+              <div class="form-field form-field--full">
+                <label for="coAddress">Địa chỉ chi tiết (Số nhà, Tên đường, Phường/Xã, Quận/Huyện) *</label>
+                <input type="text" id="coAddress" class="form-control" required placeholder="Ví dụ: 124 Nguyễn Đình Chiểu, Phường Võ Thị Sáu, Quận 3">
+              </div>
+              <div class="form-field form-field--full">
+                <label>Phương thức thanh toán an toàn</label>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;">
+                  <label style="border:1.5px solid var(--border-regular);border-radius:8px;padding:11px 13px;background:var(--bg-soft-lilac);cursor:pointer;display:flex;gap:8px;align-items:center;">
+                    <input type="radio" name="payMethod" value="Thanh toán khi nhận hàng (COD)" checked>
+                    <span style="font-size:0.84rem;font-weight:700;">Tiền mặt khi nhận (COD)</span>
+                  </label>
+                  <label style="border:1.5px solid var(--border-regular);border-radius:8px;padding:11px 13px;background:var(--bg-soft-lilac);cursor:pointer;display:flex;gap:8px;align-items:center;">
+                    <input type="radio" name="payMethod" value="Chuyển khoản nhanh VietQR">
+                    <span style="font-size:0.84rem;font-weight:700;">Chuyển khoản VietQR 24/7</span>
+                  </label>
+                  <label style="border:1.5px solid var(--border-regular);border-radius:8px;padding:11px 13px;background:var(--bg-soft-lilac);cursor:pointer;display:flex;gap:8px;align-items:center;">
+                    <input type="radio" name="payMethod" value="Ví điện tử MoMo / VNPay">
+                    <span style="font-size:0.84rem;font-weight:700;">Ví MoMo / VNPay-QR</span>
+                  </label>
+                  <label style="border:1.5px solid var(--border-regular);border-radius:8px;padding:11px 13px;background:var(--bg-soft-lilac);cursor:pointer;display:flex;gap:8px;align-items:center;">
+                    <input type="radio" name="payMethod" value="Thẻ Quốc tế Visa / Mastercard">
+                    <span style="font-size:0.84rem;font-weight:700;">Thẻ Visa / Mastercard</span>
+                  </label>
+                </div>
+              </div>
+              <div class="form-field form-field--full">
+                <label for="coNote">Ghi chú cho dược sĩ đóng gói (Tùy chọn)</label>
+                <input type="text" id="coNote" class="form-control" placeholder="Ví dụ: Giao giờ hành chính, gói hộp quà tặng kèm thiệp...">
+              </div>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- Right: Voucher + Order Summary -->
+      <aside class="section-card" style="position:sticky;top:122px;">
+        <h2 style="font-size:1.12rem;text-transform:uppercase;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--purple-100);">Tóm Tắt &amp; Ưu Đãi Đơn Hàng</h2>
+
+        <div style="margin-bottom:16px;">
+          <label for="voucherInput" style="font-size:0.81rem;font-weight:700;display:block;margin-bottom:6px;">Nhập hoặc chọn Mã giảm giá Filter</label>
+          <div style="display:flex;gap:6px;">
+            <input type="text" id="voucherInput" class="form-control" placeholder="Nhập FILTER30, TIMXINH70..." style="text-transform:uppercase;">
+            <button type="button" id="btnApplyVoucher" class="btn btn--primary btn--sm">Áp dụng</button>
+          </div>
+          <div id="quickVoucherPills" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"></div>
+          <div id="voucherStatusText" style="font-size:0.78rem;margin-top:6px;color:var(--berry-600);font-weight:600;"></div>
+        </div>
+
+        <div id="checkoutTotalsBox" style="border-top:1px solid var(--purple-100);padding-top:14px;"></div>
+
+        <button type="button" id="btnSubmitOrder" class="btn btn--berry btn--block" style="padding:14px;font-size:0.96rem;margin-top:14px;">
+          Đặt Hàng Ngay • Giao Nhanh 2H
+        </button>
+        <p style="font-size:0.75rem;color:var(--ink-muted);text-align:center;margin:10px 0 0;">
+          Cam kết bảo mật thông tin • Kiểm tra hàng trước khi thanh toán
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <div id="siteFooterHost"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script>
+    (function () {
+      FilterUI.mountShell('cart');
+      var prof = FilterStore.getProfile();
+      document.getElementById('coName').value = prof.fullName || '';
+      document.getElementById('coPhone').value = prof.phone || '';
+      document.getElementById('coAddress').value = prof.address || '';
+
+      var activeVoucherCode = '';
+
+      // Render quick voucher pills
+      document.getElementById('quickVoucherPills').innerHTML = FILTER_DATA.vouchers.map(function (v) {
+        return '<button type="button" class="active-filter-chip" style="cursor:pointer;" data-vcode="' + v.code + '">' + v.code + ' (−' + v.amountLabel + ')</button>';
+      }).join('');
+
+      document.querySelectorAll('[data-vcode]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById('voucherInput').value = this.getAttribute('data-vcode');
+          applyVoucherCode();
+        });
+      });
+
+      function applyVoucherCode() {
+        var code = document.getElementById('voucherInput').value.trim().toUpperCase();
+        var detail = FilterStore.getCartDetailed();
+        var msgEl = document.getElementById('voucherStatusText');
+        if (!code) {
+          activeVoucherCode = '';
+          msgEl.textContent = '';
+          renderCartPage();
+          return;
+        }
+        var found = FILTER_DATA.vouchers.filter(function (v) { return v.code === code; })[0];
+        if (!found) {
+          activeVoucherCode = '';
+          msgEl.textContent = 'Mã ưu đãi không hợp lệ. Hãy thử FILTER30 hoặc TIMXINH70.';
+        } else if (detail.subtotal < found.minOrder) {
+          activeVoucherCode = '';
+          msgEl.textContent = 'Đơn hàng cần tối thiểu ' + FilterStore.formatVnd(found.minOrder) + ' để áp dụng mã ' + found.code + '.';
+        } else {
+          activeVoucherCode = found.code;
+          msgEl.style.color = 'var(--purple-700)';
+          msgEl.textContent = '✓ Đã áp dụng mã ' + found.code + ': Giảm thêm ' + FilterStore.formatVnd(found.discountValue);
+        }
+        renderCartPage();
+      }
+
+      document.getElementById('btnApplyVoucher').addEventListener('click', applyVoucherCode);
+
+      function computePricing() {
+        var detail = FilterStore.getCartDetailed();
+        var shipFee = detail.subtotal >= 90000 || detail.subtotal === 0 ? 0 : 25000;
+        var voucherAmt = 0;
+        if (activeVoucherCode) {
+          var vObj = FILTER_DATA.vouchers.filter(function (v) { return v.code === activeVoucherCode; })[0];
+          if (vObj && detail.subtotal >= vObj.minOrder) {
+            voucherAmt = vObj.discountValue;
+          }
+        }
+        var grandTotal = Math.max(0, detail.subtotal + shipFee - voucherAmt);
+        return { detail: detail, shipFee: shipFee, voucherAmt: voucherAmt, grandTotal: grandTotal };
+      }
+
+      window.cartPageStep = function (idx, delta) {
+        FilterStore.updateCartQty(idx, delta, false);
+        renderCartPage();
+      };
+      window.cartPageRemove = function (idx) {
+        FilterStore.removeCartIndex(idx);
+        renderCartPage();
+      };
+
+      function renderCartPage() {
+        var calc = computePricing();
+        var detail = calc.detail;
+        var itemsEl = document.getElementById('cartPageItems');
+        var tipEl = document.getElementById('cartProgressTip');
+
+        if (!detail.rows.length) {
+          tipEl.innerHTML = '';
+          itemsEl.innerHTML =
+            '<div style="text-align:center;padding:38px 16px;">' +
+              '<h3>Chưa có sản phẩm nào trong giỏ hàng</h3>' +
+              '<p style="color:var(--ink-secondary);margin-bottom:16px;">Hãy ghé trang Flash Deal hoặc Danh mục để chọn serum, nước hoa hồng, mặt nạ yêu thích nhé!</p>' +
+              '<a href="danh-muc.html" class="btn btn--primary">Khám phá mỹ phẩm Filter</a>' +
+            '</div>';
+        } else {
+          var giftRemain = Math.max(0, 600000 - detail.subtotal);
+          tipEl.innerHTML =
+            '<div class="drawer-ship-pill">' +
+              (giftRemain > 0
+                ? 'Đơn hàng đủ điều kiện <strong style="color:#5B22A6;">Miễn phí Giao Nhanh 2H!</strong> • Mua thêm <strong>' + FilterStore.formatVnd(giftRemain) + '</strong> nhận thêm Quà Tinh Chất Mini 129K.'
+                : 'Đơn hàng đã đủ điều kiện <strong style="color:#5B22A6;">Miễn phí Giao Nhanh 2H + Tặng Tinh Chất Mini 15ml (129.000đ)!</strong>') +
+            '</div>';
+
+          itemsEl.innerHTML = detail.rows.map(function (r) {
+            return (
+              '<div class="cart-row">' +
+                '<a href="san-pham.html?slug=' + r.product.slug + '"><img class="cart-row__img" src="' + r.product.image + '" alt="' + r.product.name + '" style="border-radius:10px;border:none;background:#F5EEFE;"></a>' +
+                '<div>' +
+                  '<div class="drawer-item__brand">' + r.product.brandName + '</div>' +
+                  '<a href="san-pham.html?slug=' + r.product.slug + '" class="drawer-item__title" style="font-size:0.93rem;">' + r.product.name + '</a>' +
+                  '<div class="drawer-item__variant" style="margin-bottom:6px;">Phân loại: ' + r.variant.label + (r.product.gift ? ' • <span style="color:#C82575;font-weight:700;">' + r.product.gift + '</span>' : '') + '</div>' +
+                  '<div style="display:flex;align-items:center;gap:10px;">' +
+                    '<strong class="drawer-item__price">' + FilterStore.formatVnd(r.variant.price) + '</strong>' +
+                    '<span style="text-decoration:line-through;font-size:0.78rem;color:var(--ink-muted);">' + FilterStore.formatVnd(r.variant.oldPrice) + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">' +
+                  '<strong class="drawer-item__price tabular" style="font-size:1.02rem;">' + FilterStore.formatVnd(r.lineTotal) + '</strong>' +
+                  '<div class="qty-stepper qty-stepper--soft">' +
+                    '<button type="button" onclick="cartPageStep(' + r.index + ',-1)">−</button>' +
+                    '<input type="text" readonly value="' + r.qty + '">' +
+                    '<button type="button" onclick="cartPageStep(' + r.index + ',1)">+</button>' +
+                  '</div>' +
+                  '<button type="button" onclick="cartPageRemove(' + r.index + ')" style="background:none;border:none;font-size:0.76rem;color:var(--ink-muted);text-decoration:underline;">Xóa món</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        document.getElementById('checkoutTotalsBox').innerHTML =
+          '<div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.88rem;"><span>Tạm tính (' + detail.totalQty + ' sản phẩm):</span><strong class="tabular">' + FilterStore.formatVnd(detail.subtotal) + '</strong></div>' +
+          '<div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.88rem;"><span>Phí giao nhanh NowFree 2H:</span><strong style="color:var(--purple-700);">' + (calc.shipFee === 0 ? 'Miễn phí (0₫)' : FilterStore.formatVnd(calc.shipFee)) + '</strong></div>' +
+          '<div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.88rem;"><span>Giảm giá Voucher:</span><strong style="color:var(--berry-600);">−' + FilterStore.formatVnd(calc.voucherAmt) + '</strong></div>' +
+          '<div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:0.82rem;color:var(--ink-secondary);"><span>Tổng tiết kiệm được:</span><strong>' + FilterStore.formatVnd(detail.savedTotal + calc.voucherAmt) + '</strong></div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:baseline;padding-top:10px;border-top:2px dashed var(--border-regular);">' +
+            '<span style="font-size:1rem;font-weight:800;color:var(--ink-heading);">Tổng thanh toán:</span>' +
+            '<strong style="font-size:1.52rem;color:var(--berry-600);" class="tabular">' + FilterStore.formatVnd(calc.grandTotal) + '</strong>' +
+          '</div>';
+      }
+
+      renderCartPage();
+
+      document.getElementById('btnSubmitOrder').addEventListener('click', function () {
+        var calc = computePricing();
+        if (!calc.detail.rows.length) {
+          FilterStore.notify('Giỏ hàng đang trống, vui lòng chọn ít nhất 1 sản phẩm trước khi đặt!');
+          return;
+        }
+        var form = document.getElementById('placeOrderForm');
+        if (!form.reportValidity()) return;
+
+        var payEl = document.querySelector('input[name="payMethod"]:checked');
+        var order = FilterStore.createOrder({
+          receiver: document.getElementById('coName').value.trim(),
+          phone: document.getElementById('coPhone').value.trim(),
+          address: document.getElementById('coAddress').value.trim() + ', ' + document.getElementById('coCity').value,
+          paymentMethod: payEl ? payEl.value : 'COD',
+          total: calc.grandTotal,
+          discount: calc.voucherAmt,
+          items: calc.detail.rows.map(function (r) {
+            return { name: r.product.name + ' (' + r.variant.label + ')', qty: r.qty, price: r.lineTotal };
+          })
+        });
+
+        document.getElementById('checkoutMainLayout').style.display = 'none';
+        document.getElementById('orderSuccessHost').innerHTML =
+          '<section class="section-card" style="max-width:740px;margin:0 auto 36px;padding:32px;text-align:center;">' +
+            '<span class="badge-nowfree" style="font-size:0.8rem;padding:5px 14px;">ĐẶT HÀNG THÀNH CÔNG</span>' +
+            '<h2 style="font-size:1.65rem;margin:12px 0 6px;">Cảm Ơn ' + order.receiver + ' Đã Tin Chọn Filter!</h2>' +
+            '<p style="color:var(--ink-secondary);margin-bottom:18px;">Mã đơn hàng của bạn là <strong style="color:var(--berry-600);font-size:1.05rem;">' + order.code + '</strong> • Kho NowFree đang đóng gói hộp tím chống sốc.</p>' +
+            '<div style="background:var(--bg-soft-lilac);border:1px solid var(--border-regular);border-radius:10px;padding:18px;text-align:left;margin-bottom:20px;font-size:0.88rem;">' +
+              '<p><strong>Người nhận:</strong> ' + order.receiver + ' — ' + order.phone + '</p>' +
+              '<p><strong>Địa chỉ giao:</strong> ' + order.address + '</p>' +
+              '<p><strong>Thanh toán:</strong> ' + order.paymentMethod + '</p>' +
+              '<p style="margin:0;"><strong>Tổng thanh toán:</strong> <span style="color:var(--berry-600);font-weight:800;font-size:1.12rem;">' + FilterStore.formatVnd(order.total) + '</span></p>' +
+            '</div>' +
+            '<div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">' +
+              '<a href="tai-khoan.html#ordersTab" class="btn btn--primary">Theo dõi hành trình đơn ' + order.code + '</a>' +
+              '<a href="index.html" class="btn btn--outline">Tiếp tục mua sắm</a>' +
+            '</div>' +
+          '</section>';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>

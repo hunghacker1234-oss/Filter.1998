@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purple Flash Deal 2H &amp; Kho Voucher Độc Quyền — FILTER Beauty</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="siteHeaderHost"></div>
+
+  <main class="container">
+    <!-- Eye-Catching Campaign Hero Banner -->
+    <section class="page-hero page-hero--tall">
+      <img class="page-hero__bg" src="assets/images/banner-flash.jpg" alt="Lễ hội mỹ phẩm sắc tím Purple Glow Week">
+      <div class="page-hero__scrim"></div>
+      <div class="page-hero__content">
+        <nav class="breadcrumb"><a href="index.html">Trang chủ</a><span>/</span><span>Khuyến mãi &amp; Flash Deal 2H</span></nav>
+        <span class="page-hero__eyebrow">Sự kiện lớn nhất tháng • Ưu đãi đến 41%</span>
+        <h1 class="page-hero__title">Lễ Hội Mỹ Phẩm Sắc Tím — <em>Purple Glow Festival</em></h1>
+        <p class="page-hero__desc">Săn huyết thanh, nước hoa hồng, mặt nạ ngủ và máy nâng cơ chính hãng giá ưu đãi theo khung giờ kèm kho Voucher giảm chồng đến 150.000₫.</p>
+        <div class="page-hero__chips">
+          <a href="#flashSlotSection" class="hero-chip is-active">⚡ Khung giờ Flash Sale</a>
+          <a href="#voucherSection" class="hero-chip">🎟 Kho Voucher Tím</a>
+          <a href="#bundleSection" class="hero-chip">🎁 Combo Chu trình Tiết kiệm</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flash Deal Time Slots -->
+    <section class="flash-box" id="flashSlotSection">
+      <div class="flash-box__head">
+        <div class="flash-box__title-cluster">
+          <span class="flash-badge">⚡ SĂN SALE KHUNG GIỜ VÀNG</span>
+          <div class="countdown" data-countdown></div>
+        </div>
+        <div class="pill-tabs" id="flashSlotTabs">
+          <button type="button" class="pill-tab is-active" data-slot="now">12:00 • Đang diễn ra</button>
+          <button type="button" class="pill-tab" data-slot="evening">18:00 • Deal Chiều Tím</button>
+          <button type="button" class="pill-tab" data-slot="night">21:00 • Đêm Dưỡng Da</button>
+        </div>
+      </div>
+      <div class="product-grid" id="dealsFlashGrid"></div>
+    </section>
+
+    <!-- Exclusive Voucher Wallet -->
+    <section class="section-card" id="voucherSection">
+      <div class="section-head">
+        <div class="section-head__title-wrap">
+          <span class="section-head__accent"></span>
+          <div>
+            <h2 class="section-head__title">Kho Mã Giảm Giá Áp Dụng Toàn Sàn</h2>
+            <p class="section-head__sub">Lưu mã một chạm — Tự động hiển thị để chọn ngay trong trang Giỏ hàng</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn--sm btn--primary" id="btnSaveAllVouchers">Lưu Tất Cả 4 Mã</button>
+      </div>
+      <div class="voucher-grid" id="dealsVoucherGrid"></div>
+    </section>
+
+    <!-- Curated Skincare Routine Bundles -->
+    <section class="section-card" id="bundleSection">
+      <div class="section-head">
+        <div class="section-head__title-wrap">
+          <span class="section-head__accent"></span>
+          <div>
+            <h2 class="section-head__title">Combo Chu Trình Chuẩn Da Liễu — Mua Theo Bộ Lợi Hơn 35%</h2>
+            <p class="section-head__sub">Được thiết kế sẵn theo từng nền da, bấm 1 chạm thêm trọn bộ vào giỏ hàng</p>
+          </div>
+        </div>
+      </div>
+      <div class="journal-grid" id="dealsBundleGrid"></div>
+    </section>
+  </main>
+
+  <div id="siteFooterHost"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script>
+    (function () {
+      FilterUI.mountShell('deals');
+
+      function renderSlot(slot) {
+        var items;
+        if (slot === 'evening') {
+          items = FILTER_DATA.products.filter(function (p) { return p.category === 'nuoc-hoa-hong' || p.category === 'sua-rua-mat'; }).slice(0, 5);
+        } else if (slot === 'night') {
+          items = FILTER_DATA.products.filter(function (p) { return p.category === 'mat-na' || p.category === 'do-dung-lam-dep'; }).slice(0, 5);
+        } else {
+          items = FILTER_DATA.products.filter(function (p) { return p.isFlash; });
+        }
+        document.getElementById('dealsFlashGrid').innerHTML = items.slice(0, 10).map(function (p) {
+          return FilterUI.renderProductCard(p, true);
+        }).join('');
+      }
+      renderSlot('now');
+
+      document.querySelectorAll('#flashSlotTabs .pill-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#flashSlotTabs .pill-tab').forEach(function (b) { b.classList.remove('is-active'); });
+          this.classList.add('is-active');
+          renderSlot(this.getAttribute('data-slot'));
+        });
+      });
+
+      function renderVouchers() {
+        document.getElementById('dealsVoucherGrid').innerHTML = FILTER_DATA.vouchers.map(FilterUI.renderVoucherTicket).join('');
+      }
+      renderVouchers();
+
+      document.getElementById('btnSaveAllVouchers').addEventListener('click', function () {
+        FILTER_DATA.vouchers.forEach(function (v) { FilterStore.saveVoucher(v.code); });
+        renderVouchers();
+      });
+
+      var bundles = [
+        {
+          title: 'Bộ Đôi Làm Sạch Kép & Cân Bằng pH 5.5',
+          tag: 'Da nhạy cảm & Da khô',
+          desc: 'Kết hợp Sữa rửa mặt tạo bọt tơ tằm Amino Acid 150ml cùng Nước hoa hồng cánh hoa Diên Vĩ 200ml giúp bề mặt da sạch mịn, ẩm mượt tức thì.',
+          ids: ['sp10', 'sp06'],
+          cover: 'assets/images/banner-hero.jpg'
+        },
+        {
+          title: 'Chu Trình Thu Nhỏ Lỗ Chân Lông & Mờ Thâm Mụn',
+          tag: 'Da dầu mụn & Hỗn hợp',
+          desc: 'Gel rửa mặt Việt Quất BHA + Toner lá tía tô PHA 3% + Tinh chất Niacinamide 12% Zinc PCA kiểm soát bã nhờn suốt 12 giờ.',
+          ids: ['sp11', 'sp07', 'sp02'],
+          cover: 'assets/images/banner-flash.jpg'
+        },
+        {
+          title: 'Liệu Trình Nâng Cơ Trẻ Hóa Home-Clinic',
+          tag: 'Trẻ hóa săn chắc V-Line',
+          desc: 'Máy nâng cơ điện di ánh sáng tím Filter Pro EMS kết hợp Serum Hoa Diên Vĩ và Mặt nạ ngủ thạch anh tím giúp tăng thẩm thấu gấp 3.8 lần.',
+          ids: ['sp22', 'sp01', 'sp18'],
+          cover: 'assets/images/banner-store.jpg'
+        }
+      ];
+
+      document.getElementById('dealsBundleGrid').innerHTML = bundles.map(function (bd, idx) {
+        var total = 0;
+        var oldTotal = 0;
+        bd.ids.forEach(function (id) {
+          var pr = FilterStore.findProduct(id);
+          if (pr) { total += pr.price; oldTotal += pr.oldPrice; }
+        });
+        return (
+          '<article class="journal-card">' +
+            '<div class="journal-card__img"><img src="' + bd.cover + '" alt="' + bd.title + '"></div>' +
+            '<div class="journal-card__body">' +
+              '<span class="journal-card__tag">' + bd.tag + ' • ' + bd.ids.length + ' món</span>' +
+              '<h3 class="journal-card__title">' + bd.title + '</h3>' +
+              '<p style="font-size:0.84rem;color:var(--ink-secondary);flex:1;">' + bd.desc + '</p>' +
+              '<div style="display:flex;align-items:baseline;gap:8px;margin:10px 0 12px;">' +
+                '<strong style="font-size:1.22rem;color:var(--berry-600);">' + FilterStore.formatVnd(total) + '</strong>' +
+                '<span style="text-decoration:line-through;font-size:0.82rem;color:var(--ink-muted);">' + FilterStore.formatVnd(oldTotal) + '</span>' +
+              '</div>' +
+              '<button type="button" class="btn btn--berry btn--block" data-bundle-idx="' + idx + '">+ Thêm Trọn Bộ Vào Giỏ</button>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+
+      document.querySelectorAll('[data-bundle-idx]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var b = bundles[parseInt(this.getAttribute('data-bundle-idx'), 10)];
+          b.ids.forEach(function (id) { FilterStore.addToCart(id, 0, 1); });
+          FilterStore.openDrawer();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
